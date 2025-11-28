@@ -1,0 +1,141 @@
+/* CONTENEDOR PRINCIPAL */
+.register-container {
+  width: 95%;
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #fdf7ff; /* pastel lila muy suave */
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  font-family: 'Poppins', sans-serif;
+  border: 2px solid #f3d7ff; /* borde pastel */
+}
+
+/* TÍTULO */
+h2 {
+  text-align: center;
+  color: #8a6bb8; /* violeta pastel */
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+/* --- BOTONES ACCESO RÁPIDO --- */
+.fast-access-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: nowrap;
+}
+
+.fast-access-buttons button {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 15px;
+  border-radius: 12px;
+  border: none;
+  background: #c9b6ff; /* violeta pastel */
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease-in-out;
+  min-width: 100px;
+}
+
+.fast-access-buttons button:hover {
+  background: #b49bff; /* hover pastel más intenso */
+}
+
+.fast-access-buttons button img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+/* TOGGLE USUARIO */
+.user-type-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.user-type-toggle button {
+  padding: 0.6rem 1rem;
+  border: none;
+  background: #f2e9ff; /* pastel suave */
+  color: #6c5fa6;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.user-type-toggle button.active {
+  background: #bfa8ff; /* violeta pastel */
+  color: white;
+}
+
+/* FORMULARIO */
+.form-group {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: #6d5c9b; /* violeta grisáceo */
+}
+
+/* INPUTS */
+input {
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #d7c9ff;
+  background: #faf7ff;
+  transition: 0.2s;
+}
+
+input:focus {
+  border-color: #bfa8ff;
+  box-shadow: 0 0 5px #d7c9ff;
+  outline: none;
+}
+
+/* BOTÓN SUBMIT */
+.submit-btn {
+  width: 100%;
+  padding: 0.9rem;
+  border: none;
+  background: #cda8ff; /* pastel violeta */
+  color: white;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.submit-btn:hover {
+  background: #b890ff;
+}
+
+/* VOLVER AL INICIO */
+.back-home {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.back-home a {
+  color: #a074ff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back-home a:hover {
+  text-decoration: underline;
+}

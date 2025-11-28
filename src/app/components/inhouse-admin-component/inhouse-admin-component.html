@@ -1,0 +1,134 @@
+<div class="admin-container">
+
+  <!-- BOTONES PRINCIPALES -->
+  <div class="main-menu">
+    <button (click)="toggleSeccion('usuarios')" [class.active]="seccionActiva === 'usuarios'">Sección Usuarios</button>
+    <button (click)="ejecutarSolicitarTurno()" [class.active]="seccionActiva === 'turnos'">Solicitar Turno</button>
+    <button (click)="ejecutarTurnosAdmin()" [class.active]="seccionActiva === 'turnosAdmin'">Turnos</button>
+    <button (click)="toggleSeccion('informes')" [class.active]="seccionActiva === 'informes'">Informes</button>
+  </div>
+
+  <hr>
+
+  <!-- SECCIÓN USUARIOS -->
+  <div *ngIf="seccionActiva === 'usuarios'">
+    <div class="tab-toggle">
+      <button [class.active]="activeTab==='generar'" (click)="toggleTab('generar')">Generar Nuevo Usuario</button>
+      <button [class.active]="activeTab==='lista'" (click)="toggleTab('lista')">Lista Usuarios</button>
+    </div>
+
+    <!-- GENERAR USUARIO -->
+    <div *ngIf="activeTab === 'generar'" class="form-section">
+      <form [formGroup]="createUserForm" (ngSubmit)="createUser()">
+        <div class="form-group">
+          <label>Tipo de Usuario:</label>
+          <select [formControl]="userTypeControl">
+            <option *ngFor="let type of userTypes" [value]="type">{{ type }}</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Nombre:</label><input formControlName="nombre" /></div>
+        <div class="form-group"><label>Apellido:</label><input formControlName="apellido" /></div>
+        <div class="form-group"><label>Edad:</label><input type="number" formControlName="edad" /></div>
+        <div class="form-group"><label>DNI:</label><input formControlName="dni" /></div>
+        <div class="form-group"><label>Mail:</label><input type="email" formControlName="mail" /></div>
+        <div class="form-group"><label>Password:</label><input type="password" formControlName="password" /></div>
+
+        <!-- Paciente -->
+        <div *ngIf="userType==='paciente'">
+          <div class="form-group">
+            <label>Obra Social:</label>
+            <select formControlName="obraSocial">
+              <option value="" disabled selected>Seleccione obra social</option>
+              <option *ngFor="let os of obrasSociales" [value]="os">{{ os }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Imagen 1:</label><input type="file" (change)="onFileSelected($event,'imagen1')" />
+            <label>Imagen 2:</label><input type="file" (change)="onFileSelected($event,'imagen2')" />
+          </div>
+        </div>
+
+        <!-- Especialista -->
+        <div *ngIf="userType==='especialista'">
+          <div class="form-group">
+            <label>Especialidades:</label>
+            <div *ngFor="let esp of especialidades">
+              <input type="checkbox"
+                     [checked]="createUserForm.value.especialidadesSeleccionadas.includes(esp)"
+                     (change)="toggleEspecialidadSeleccionada(esp)" /> {{esp}}
+            </div>
+            <div class="add-specialty">
+              <input type="text" formControlName="nuevaEspecialidad" placeholder="Nueva especialidad" />
+              <button type="button" (click)="addEspecialidad()">Agregar</button>
+            </div>
+          </div>
+          <div class="form-group"><label>Imagen:</label><input type="file" (change)="onFileSelected($event,'imagen1')" /></div>
+        </div>
+
+        <!-- Administrador -->
+        <div *ngIf="userType==='administrador'">
+          <div class="form-group"><label>Imagen:</label><input type="file" (change)="onFileSelected($event,'imagen1')" /></div>
+        </div>
+
+        <button type="submit" class="submit-btn">Crear Usuario</button>
+      </form>
+    </div>
+
+    <!-- LISTA USUARIOS -->
+    <div *ngIf="activeTab === 'lista'" class="user-list">
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Tipo</th>
+            <th>Aprobado</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of usuarios">
+            <td>{{ u.nombre }}</td>
+            <td>{{ u.apellido }}</td>
+            <td>{{ u.tipo }}</td>
+            <td>{{ u.tipo==='especialista' ? (u.aprobado ? 'Sí' : 'No') : 'N/A' }}</td>
+            <td>
+              <button *ngIf="u.tipo==='especialista'" (click)="toggleAprobado(u)">
+                {{ u.aprobado ? 'Deshabilitar' : 'Habilitar' }}
+              </button>
+              <button *ngIf="u.tipo==='paciente'" (click)="verHistorialPaciente(u.mail)">Ver Historial Clínico</button>
+              <button *ngIf="u.tipo==='paciente'" (click)="descargarExcel(u.mail)">Descargar Excel</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+   <!-- SECCIÓN SOLICITAR TURNO -->
+  <div *ngIf="seccionActiva === 'turnos'">
+    <!-- Aquí se ejecutará el método, puedes mostrar algo si quieres -->
+    <p>Solicitando turno...</p>
+  </div>
+
+  <!-- SECCIÓN TURNOS ADMIN -->
+  <div *ngIf="seccionActiva === 'turnosAdmin'">
+    <!-- Aquí se ejecutará el método, puedes mostrar algo si quieres -->
+    <p>Administrando turnos...</p>
+  </div>
+
+  <!-- SECCIÓN INFORMES -->
+  <div *ngIf="seccionActiva === 'informes'" class="informes-section">
+    <h2>Informes disponibles</h2>
+    <ul>
+      <li><button (click)="descargarLogIngresos()">Log de ingresos al sistema</button></li>
+      <li><button (click)="descargarTurnosPorEspecialidad()">Cantidad de turnos por especialidad</button></li>
+      <li><button (click)="descargarTurnosPorDia()">Cantidad de turnos por día</button></li>
+      <li><button (click)="descargarTurnosPorMedico()">Cantidad de turnos solicitados por médico</button></li>
+      <li><button (click)="descargarTurnosFinalizadosPorMedico()">Cantidad de turnos finalizados por médico</button></li>
+    </ul>
+
+    <!-- Canvas oculto para generar gráficos -->
+    <canvas #turnosCanvas style="display:none"></canvas>
+  </div>
+</div>

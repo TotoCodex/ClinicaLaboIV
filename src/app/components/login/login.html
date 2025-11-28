@@ -1,0 +1,58 @@
+<div class="register-container">
+  <h2>Iniciar Sesión</h2>
+
+  <!-- --- BOTONES DE ACCESO RÁPIDO --- -->
+  <div class="fast-access-buttons">
+    <button (click)="loginAsUser()">
+      <img src="assets/zucu1.png" alt="Paciente" />
+      Zucu
+    </button>
+    <button (click)="loginAsUser1()">
+      <img src="assets/paciente2.1.png" alt="Paciente" />
+      Pedro
+    </button>
+    <button (click)="loginAsUser2()">
+      <img src="assets/richie2.png" alt="Paciente" />
+      Richie
+    </button>
+    <button (click)="loginAsEspecialista()">
+      <img src="assets/cardiologo.png" alt="Especialista" />
+      Especialista
+    </button>
+    <button (click)="loginAsEspecialista1()">
+      <img src="assets/kinesiologo.png" alt="Especialista" />
+      Especialista1
+    </button>
+    <button (click)="loginAsAdmin()">
+      <img src="assets/admin.png" alt="Admin" />
+      Admin
+    </button>
+  </div>
+
+  <!-- Toggle Paciente/Especialista -->
+  <div class="user-type-toggle">
+    <button [class.active]="userType === 'paciente'" (click)="changeUserType('paciente')">Paciente</button>
+    <button [class.active]="userType === 'especialista'" (click)="changeUserType('especialista')">Especialista</button>
+  </div>
+
+  <!-- FORMULARIO LOGIN -->
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" formControlName="mail" placeholder="Ingrese su email" />
+    </div>
+
+    <div class="form-group">
+      <label>Contraseña</label>
+      <input type="password" formControlName="password" placeholder="Ingrese su contraseña" />
+    </div>
+
+    <button type="submit" class="submit-btn" [disabled]="loading">
+      {{ loading ? 'Ingresando...' : 'Iniciar Sesión' }}
+    </button>
+  </form>
+
+  <div class="back-home">
+    <a (click)="router.navigate(['/'])">Volver al inicio</a>
+  </div>
+</div>

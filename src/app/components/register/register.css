@@ -1,0 +1,214 @@
+/* ================================
+   CONTENEDOR PRINCIPAL FULL SCREEN
+================================= */
+
+.register-container {
+  width: 100%;
+  height: 120vh; /* OCUPA TODA LA PANTALLA */
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background: linear-gradient(135deg, #e8f6f0, #f7f3ff); /* pastel suave */
+  padding: 2rem;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* ================================
+   SELECCIÓN DE USUARIO
+================================= */
+
+.user-selection-text {
+  text-align: center;
+  color: #4a5fa8; /* azul lavanda pastel */
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+.user-selection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4rem;
+  margin-bottom: 2rem;
+}
+
+/* Tarjetas de usuario */
+.user-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.user-card:hover {
+  transform: translateY(-4px);
+}
+
+.user-card img {
+  width: 350px;     /* MÁS GRANDES */
+  height: 240px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 3px solid #a3c4f7; /* borde pastel */
+  transition: transform 0.3s, box-shadow 0.3s;
+
+  box-shadow: 0 8px 20px rgba(100, 120, 200, 0.25);
+}
+
+.user-card img:hover {
+  transform: scale(1.08);
+  box-shadow: 0 12px 30px rgba(100, 120, 200, 0.35);
+}
+
+.user-card span {
+  margin-top: 0.8rem;
+  font-weight: 700;
+  color: #4a5fa8;
+  font-size: 1.3rem;
+}
+
+/* ================================
+   FORMULARIO
+================================= */
+
+.form-container {
+  width: 100%;
+  max-width: 550px;
+  background: rgba(255, 255, 255, 0.8); /* efecto vidrio suave */
+  backdrop-filter: blur(8px);
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.form-container h2 {
+  text-align: center;
+  color: #4a5fa8;
+  margin-bottom: 1.8rem;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: #4a5fa8;
+}
+
+input,
+select {
+  padding: 0.7rem;
+  border-radius: 10px;
+  border: 1px solid #b3c8ff;
+  background-color: #f0f4ff;
+  color: #3d4c79;
+  font-size: 1rem;
+}
+
+input:focus,
+select:focus {
+  border-color: #7a95f7;
+  outline: none;
+  box-shadow: 0 0 8px rgba(105, 135, 255, 0.4);
+}
+
+/* Especialidades */
+.selected-specialties span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #dfe9ff;
+  padding: 6px 12px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  color: #4a5fa8;
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+
+.selected-specialties span button {
+  background: transparent;
+  border: none;
+  color: #4a5fa8;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* ================================
+   BOTONES
+================================= */
+
+button[type="submit"],
+.submit-btn {
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  background-color: #7a95f7; /* pastel lavender */
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  margin-top: 1.2rem;
+}
+
+button[type="submit"]:hover {
+  background-color: #5e7ce8;
+  transform: translateY(-2px);
+}
+
+.back-home {
+  text-align: center;
+  margin-top: 1.6rem;
+}
+
+.back-home a {
+  color: #4a5fa8;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+.back-home a:hover {
+  text-decoration: underline;
+}
+
+/* ================================
+   RECAPTCHA
+================================= */
+
+#recaptcha-container {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* ================================
+   ANIMACIÓN
+================================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

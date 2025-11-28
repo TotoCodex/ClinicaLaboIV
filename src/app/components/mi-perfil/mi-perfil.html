@@ -1,0 +1,75 @@
+<div class="perfil-container" *ngIf="user">
+
+  <button class="volver-btn" (click)="volverAtras()">← Volver</button>
+
+  <h2>Mi Perfil</h2>
+
+  <div class="perfil-info">
+    <img [src]="user.imagen1" class="avatar" alt="foto" />
+
+    <div class="datos">
+      <p><strong>Nombre:</strong> {{ user.nombre }}</p>
+      <p><strong>Apellido:</strong> {{ user.apellido }}</p>
+      <p><strong>Email:</strong> {{ user.mail }}</p>
+      <p><strong>Tipo de Usuario:</strong> {{ userType }}</p>
+    </div>
+  </div>
+
+  <!-- SOLO SI ES ESPECIALISTA -->
+  <div *ngIf="userType === 'especialista'" class="horarios">
+    <h3>Mis Horarios</h3>
+    <label>
+      Especialidad:
+      <select [(ngModel)]="selectedEspecialidad">
+        <option value="">Seleccionar</option>
+        <option *ngFor="let esp of especialidad" [value]="esp.especialidad">
+          {{ esp.especialidad }}
+        </option>
+      </select>
+    </label>
+
+    <label>
+      Día de la Semana:
+      <select [(ngModel)]="dayOfWeek">
+        <option value="">Seleccionar</option>
+        <option value="1">Lunes</option>
+        <option value="2">Martes</option>
+        <option value="3">Miércoles</option>
+        <option value="4">Jueves</option>
+        <option value="5">Viernes</option>
+        <option value="6">Sábado</option>
+      </select>
+    </label>
+
+    <label>
+      Hora Inicio:
+      <input type="time" [(ngModel)]="startTime">
+    </label>
+
+    <label>
+      Hora Fin:
+      <input type="time" [(ngModel)]="endTime">
+    </label>
+
+    <button (click)="guardarHorario()">Guardar Disponibilidad</button>
+  </div>
+
+  <!-- SOLO SI ES PACIENTE -->
+  <div *ngIf="userType === 'paciente'" class="historial-section">
+    <h3>Historial Clínico</h3>
+
+    <button (click)="traerHistorial()">Ver Historial Clínico Completo</button>
+    <button (click)="generarPDFHistorial()">Descargar PDF</button>
+
+    <div *ngIf="historial.length > 0" class="historial-list">
+      <div class="historial-burbuja" *ngFor="let item of historial">
+        <div class="historial-fecha">Fecha: {{ item.fecha }}</div>
+        <div class="historial-texto">{{ item.datos }}</div>
+      </div>
+    </div>
+
+    <p *ngIf="historial.length === 0 && historialCargado">
+      No se encontraron registros históricos.
+    </p>
+  </div>
+</div>

@@ -1,0 +1,80 @@
+<div class="solicitar-container">
+
+  <!-- Flecha volver -->
+  <div class="back-button" (click)="volverATurnos()">
+    &#8592; Volver
+  </div>
+
+  <h2>Solicitar Turno</h2>
+
+  <form>
+
+    <!-- Especialidades como botones con imagen -->
+    <label>Especialidad</label>
+    <div class="especialidades-container">
+      <div *ngFor="let esp of especialidades" class="especialidad-item">
+        <button type="button" 
+                (click)="seleccionarEspecialidad(esp)" 
+                [class.selected]="selectedEspecialidad === esp">
+          <img *ngIf="!imagenesNoDisponibles[esp]" 
+               [src]="getImagen(esp)" 
+               (error)="onErrorImagen(esp)" 
+               alt="">
+        </button>
+        <span *ngIf="imagenesNoDisponibles[esp]" class="texto-fallback">{{ esp }}</span>
+      </div>
+    </div>
+
+    <!-- Especialistas como botones con imagen -->
+    <div *ngIf="especialistas.length > 0">
+      <label>Especialista</label>
+      <div class="especialidades-container">
+        <div class="especialidad-item" *ngFor="let e of especialistas">
+          <button type="button" (click)="seleccionarEspecialista(e)"
+                  [class.selected]="selectedEspecialista === e">
+            <img [src]="e.imagen1" alt="{{ e.nombre }}">
+          </button>
+          <span class="sin-imagen-text">{{ e.nombre }} {{ e.apellido }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fechas disponibles como botones -->
+    <div *ngIf="fechas.length > 0">
+      <label>Fecha disponible</label>
+      <div class="fechas-container">
+        <button type="button" *ngFor="let f of fechas"
+                [class.selected]="selectedFecha === f"
+                (click)="seleccionarFecha(f)">
+          {{ f | date:'dd/MM' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Horarios disponibles como botones -->
+    <div *ngIf="horariosDisponibles.length > 0">
+      <label>Horario disponible</label>
+      <div class="horarios-container">
+        <button type="button" *ngFor="let h of horariosDisponibles"
+                [class.selected]="selectedHora === h"
+                (click)="seleccionarHora(h)">
+          {{ h }}
+        </button>
+      </div>
+    </div>
+
+    <!-- CAMPO PACIENTE SOLO SI ES ADMIN -->
+    <div *ngIf="userType === 'admin'">
+      <label>Paciente (mail)</label>
+      <input type="text" [(ngModel)]="paciente" name="paciente">
+    </div>
+
+    <!-- Si es paciente, se guarda en hidden -->
+    <input *ngIf="userType === 'paciente'" type="hidden" [(ngModel)]="paciente" name="paciente">
+
+    <div class="confirmar-container">
+      <button type="button" (click)="confirmarTurno()">Confirmar Turno</button>
+    </div>
+
+  </form>
+</div>

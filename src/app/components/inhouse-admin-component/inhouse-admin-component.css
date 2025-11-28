@@ -1,0 +1,272 @@
+/* ===== CONTENEDOR GENERAL ===== */
+.admin-container {
+  width: 90%;
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #faf5ff; /* lila muy suave */
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(120, 80, 180, 0.25);
+  font-family: 'Poppins', sans-serif;
+  border: 1px solid #e9d8ff;
+}
+
+h2, h3 {
+  text-align: center;
+  color: #5a2c87;
+  margin-bottom: 1rem;
+}
+
+/* ===== TABS PRINCIPALES ===== */
+.main-menu {
+  display: flex;
+  justify-content: center;
+  gap: 1rem; /* Agregado para centrar y separar los botones */
+}
+
+.main-menu button {
+  padding: 0.7rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  background: #e4d1ff;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.main-menu button.active {
+  background: #7a3ac5;
+  color: white;
+  box-shadow: 0 3px 8px rgba(90, 0, 140, 0.35);
+}
+
+.main-menu button:hover {
+  background: #c3a0ff;
+}
+
+/* ===== TAB-TOGGLE ===== */
+.tab-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.tab-toggle button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  background: #e0ccff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #58268e;
+  transition: 0.3s;
+}
+
+.tab-toggle button.active {
+  background-color: #7c3aed;
+  color: white;
+}
+
+.tab-toggle button:hover {
+  background-color: #b798ff;
+}
+
+/* ===== FORMULARIOS ===== */
+.form-section .form-group {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: #5a2c87;
+}
+
+input, select {
+  padding: 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #c7aef7;
+  background: #faf5ff;
+  transition: 0.2s;
+}
+
+input:focus, select:focus {
+  border-color: #9b5de5;
+  box-shadow: 0 0 4px rgba(155, 93, 229, 0.5);
+}
+
+input[type="file"] {
+  margin-bottom: 0.5rem;
+}
+
+/* ===== BOTÓN SUBMIT ===== */
+.submit-btn {
+  width: 100%;
+  padding: 0.8rem;
+  border: none;
+  background-color: #7c3aed;
+  color: white;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: 0.3s;
+  box-shadow: 0 3px 8px rgba(80, 0, 120, 0.3);
+}
+
+.submit-btn:hover {
+  background-color: #5b23c4;
+}
+
+/* ===== TABLA LISTA ===== */
+.user-list table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 2rem;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(120, 80, 180, 0.2);
+}
+
+.user-list th {
+  background: #7c3aed;
+  color: white;
+  padding: 0.8rem;
+}
+
+.user-list td {
+  padding: 0.6rem 1rem;
+  border: 1px solid #e5d4ff;
+  text-align: center;
+  background: #faf5ff;
+}
+
+.user-list tr:nth-child(even) td {
+  background: #f3eaff;
+}
+
+.user-list button {
+  padding: 0.3rem 0.6rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #9d4edd;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.user-list button:hover {
+  background-color: #7c2cc6;
+}
+
+/* ===== POPUP OVERLAY ===== */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(60, 0, 90, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* ===== POPUP CONTENIDO ===== */
+.popup-contenido {
+  width: 90%;
+  max-width: 600px;
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(100, 40, 160, 0.35);
+  font-family: 'Poppins', sans-serif;
+  animation: popupAnim 0.2s ease-out;
+  border: 1px solid #e8d4ff;
+}
+
+@keyframes popupAnim {
+  from { transform: scale(0.92); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* ===== SCROLL INTERNO ===== */
+.historial-scroll {
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 10px;
+  margin-bottom: 1.5rem;
+}
+
+/* ===== BURBUJAS DEL HISTORIAL ===== */
+.historial-burbuja {
+  background: #f3eaff;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ddc4ff;
+}
+
+.historial-fecha {
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: #5a2c87;
+}
+
+.historial-texto {
+  white-space: pre-wrap;
+  color: #44246b;
+}
+
+/* ===== BOTÓN CERRAR ===== */
+.btn-cerrar {
+  width: 100%;
+  padding: 0.7rem;
+  border: none;
+  border-radius: 8px;
+  background: #7c3aed;
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: 0.2s;
+}
+
+.btn-cerrar:hover {
+  background: #5b23c4;
+}
+/* ===== BOTONES INFORMES ===== */
+.informes-section ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.informes-section ul li button {
+  padding: 0.7rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #e4d1ff;
+  color: #58268e;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  width: 90%;
+  max-width: 300px;
+  box-shadow: 0 3px 6px rgba(120, 80, 180, 0.2);
+}
+
+.informes-section ul li button:hover {
+  background-color: #c3a0ff;
+  box-shadow: 0 4px 10px rgba(90, 0, 140, 0.25);
+  color: white;
+}
+

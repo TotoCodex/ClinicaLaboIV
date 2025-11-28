@@ -1,0 +1,170 @@
+/* ============================
+   PERFIL CONTAINER
+============================ */
+.perfil-container {
+  width: 80%;
+  max-width: 850px;
+  margin: 0 auto; /* CENTRADO */
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* ============================
+   INFORMACIÓN DEL PERFIL
+============================ */
+.perfil-info {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 100px;
+  object-fit: cover;
+  border: 3px solid #dcdffa; /* lavanda clara */
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.datos p {
+  margin: 6px 0;
+  color: #6d7ae0;
+  font-weight: 600;
+}
+
+/* ============================
+   HORARIOS
+============================ */
+.horarios {
+  margin-top: 30px;
+  padding: 22px;
+  border: 2px solid #dcdffa; /* lavanda pastel */
+  border-radius: 14px;
+  background: #fafaff;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+label {
+  display: block;
+  margin: 10px 0;
+  color: #6d7ae0;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: #bfc4f5; /* lavanda suave */
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: #fff;
+  transition: 0.25s ease;
+}
+
+button:hover {
+  background: #a7adef;
+}
+
+/* ============================
+   POPUP OVERLAY (PASTEL)
+============================ */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(109,122,224,0.25); /* lavanda translúcida */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(6px);
+}
+
+/* ============================
+   POPUP CONTENIDO (PASTEL)
+============================ */
+.popup-contenido {
+  background: #ffffff;
+  color: #4a4a4a;
+  padding: 28px;
+  border-radius: 18px;
+  width: 80%;
+  max-width: 850px;
+  max-height: 80%;
+  overflow: hidden;
+  border: 2px solid #dcdffa;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+/* Scroll interno */
+.historial-scroll {
+  max-height: 55vh;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+/* ============================
+   BURBUJAS DE HISTORIAL PASTEL
+============================ */
+.historial-burbuja {
+  background: #f5f6ff; /* lavanda MUY suave */
+  padding: 18px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  border: 1px solid #dcdffa;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.07);
+  transition: 0.2s ease;
+}
+
+.historial-burbuja:hover {
+  transform: scale(1.02);
+  box-shadow: 0 5px 12px rgba(0,0,0,0.12);
+}
+
+/* Fecha */
+.historial-fecha {
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #6d7ae0;
+  font-size: 15px;
+}
+
+/* Texto */
+.historial-texto {
+  background: #ffffff;
+  padding: 14px;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  border: 1px solid #e3e5ff;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  color: #4a4a4a;
+  line-height: 1.4;
+  overflow-x: auto;
+}
+
+/* ============================
+   BOTÓN CERRAR (PASTEL)
+============================ */
+.btn-cerrar {
+  margin-top: 18px;
+  padding: 10px 20px;
+  background: #ffb3c6; /* rosa pastel */
+  border: none;
+  color: #7a0020;
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.btn-cerrar:hover {
+  background: #ff9cb5;
+}

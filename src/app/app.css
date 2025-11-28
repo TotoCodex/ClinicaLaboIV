@@ -1,0 +1,24 @@
+/* ====== BREADCRUMB PASTEL ====== */
+
+.breadcrumb-nav {
+  background: #ffffff;
+  padding: 14px 30px;
+  border-bottom: 1px solid #e5e5e5;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  display: flex;
+  align-items: center;
+}
+
+.breadcrumb-link {
+  font-size: 15px;
+  color: #7a86f5;       /* lavanda pastel */
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: 0.2s;
+}
+
+.breadcrumb-link:hover {
+  color: #5d6eea;       /* lavanda un poco más fuerte */
+  text-decoration: underline;
+}

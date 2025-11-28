@@ -1,0 +1,265 @@
+<!-- TOP BAR: BOTONES + LOGOUT -->
+<div class="top-bar">
+
+  <!-- BOTONES PRINCIPALES -->
+  <div class="acciones-usuario">
+    <button *ngIf="userType === 'paciente' || userType === 'admin'" 
+            class="btn btn-primary" 
+            (click)="solicitarTurno()">
+      Solicitar Turno
+    </button>
+
+    <button *ngIf="userType !== 'admin'" 
+            class="btn btn-secondary" 
+            (click)="irMiPerfil()">
+      Mi Perfil
+    </button>
+
+   <button class="btn btn-info" 
+        *ngIf="userType==='admin'" 
+        [appHighlightAdmin]="userType"
+        (click)="mostrarMisTurnos()">
+  Ver Mis Turnos
+</button>
+
+<button class="btn btn-info" 
+        *ngIf="userType==='especialista'" 
+        [appHighlightEspecialista]="userType"
+        (click)="mostrarMisTurnos()">
+  Ver Mis Turnos
+</button>
+
+<button class="btn btn-info" 
+        *ngIf="userType==='paciente'" 
+        [appHighlightPaciente]="userType"
+        (click)="mostrarMisTurnos()">
+  Ver Mis Turnos
+</button>
+
+    <button *ngIf="userType === 'especialista'" 
+            class="btn btn-warning" 
+            (click)="abrirListaPacientes()">
+      Pacientes
+    </button>
+  </div>
+
+  <!-- LOGOUT DERECHA -->
+  <button class="btn-logout" (click)="logout()">Log Out</button>
+
+</div>
+
+<hr class="divider">
+
+<!-- SECCIÓN PERFIL -->
+<div *ngIf="seccionActiva === 'perfil'" @slideFade class="section-container">
+  <h2>Mi Perfil</h2>
+  <app-mi-perfil></app-mi-perfil>
+</div>
+
+<!-- SECCIÓN SOLICITAR TURNO -->
+<div *ngIf="seccionActiva === 'solicitarTurno'" @fadeZoom class="section-container">
+  <h2>Solicitar Turno</h2>
+  <app-solicitar-turno></app-solicitar-turno>
+</div>
+
+<!-- FILTROS PACIENTE -->
+<div *ngIf="userType === 'paciente' && verMisTurnos" class="filtro-container">
+  <label>Filtrar por especialista:</label>
+  <input placeholder="Especialista..." [(ngModel)]="filtroEspecialidad" class="input-filter">
+</div>
+
+<!-- FILTROS ESPECIALISTA -->
+<div *ngIf="userType === 'especialista' && verMisTurnos" class="filtro-container">
+  <label>Filtrar por especialidad:</label>
+  <input placeholder="Especialidad..." [(ngModel)]="filtroEspecialidad" class="input-filter">
+
+  <label>Filtrar por paciente:</label>
+  <input placeholder="Paciente..." [(ngModel)]="filtroPaciente" class="input-filter">
+</div>
+
+<!-- FILTROS ADMIN -->
+<div *ngIf="userType === 'admin' && verMisTurnos" class="filtro-container">
+  <label>Filtrar por especialidad:</label>
+  <input placeholder="Especialidad..." [(ngModel)]="filtroEspecialidad" class="input-filter">
+
+  <label>Filtrar por paciente:</label>
+  <input placeholder="Paciente..." [(ngModel)]="filtroPaciente" class="input-filter">
+</div>
+
+<!-- LOADING -->
+<div *ngIf="loading && verMisTurnos" class="loading">Cargando...</div>
+
+<!-- LISTA DE TURNOS -->
+<div *ngIf="!loading && verMisTurnos" class="turnos-list">
+
+  <!-- PACIENTE -->
+  <div *ngIf="userType === 'paciente'">
+    <div *ngFor="let turno of turnos | filtroTurnoPaciente:filtroEspecialidad:'' : mail" 
+         class="turno-card pastel-card">
+      <p><b>Especialista:</b> {{ turno.especialista }}</p>
+      <p><b>Especialidad:</b> {{ turno.especialidad }}</p>
+      <p><b>Fecha:</b> {{ turno.fecha | date:'short' }}</p>
+      <p><b>Estado:</b> 
+        <span class="estado" [ngClass]="turno.estado">{{ turno.estado }}</span>
+      </p>
+      <div class="card-actions">
+        <button *ngIf="turno.estado !== 'realizado'" class="btn btn-cancel" (click)="cancelarTurno(turno)">
+          Cancelar Turno
+        </button>
+        <button *ngIf="turno.estado === 'realizado' && !turno.encuesta" 
+                class="btn btn-primary" (click)="completarEncuesta(turno)">
+          Completar Encuesta
+        </button>
+        <button *ngIf="turno.resena && !turno.calificacion" 
+                class="btn btn-info" (click)="calificarAtencion(turno)">
+          Calificar Atención
+        </button>
+        <button *ngIf="turno.resena" 
+                class="btn btn-secondary" (click)="verReview(turno)">
+          Ver Reseña
+        </button>
+        <button *ngIf="userType !== 'paciente' && turno.estado === 'realizado'" 
+                class="btn btn-primary" (click)="abrirHistoriaClinica(turno)">
+          Historia Clínica
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ESPECIALISTA -->
+  <div *ngIf="userType === 'especialista'">
+    <div *ngFor="let turno of turnos | filtroEspecialidad:filtroEspecialidad | filtroPaciente:filtroPaciente" 
+         class="turno-card pastel-card">
+      <p><b>Especialista:</b> {{ turno.especialista }}</p>
+      <p><b>Especialidad:</b> {{ turno.especialidad }}</p>
+      <p><b>Paciente:</b> {{ turno.paciente }}</p>
+      <p><b>Fecha:</b> {{ turno.fecha | date:'short' }}</p>
+      <p><b>Estado:</b> 
+        <span class="estado" [ngClass]="turno.estado">{{ turno.estado }}</span>
+      </p>
+      <div class="card-actions">
+        <button *ngIf="turno.estado === 'pendiente'" class="btn btn-primary" (click)="aceptarTurno(turno)">
+          Aceptar
+        </button>
+        <button *ngIf="turno.encuesta" class="btn btn-info" (click)="verEncuesta(turno)">
+          Ver Encuesta
+        </button>
+        <button *ngIf="turno.estado === 'pendiente'" class="btn btn-cancel" (click)="rechazarTurno(turno)">
+          Rechazar
+        </button>
+        <button *ngIf="turno.estado === 'aceptado'" class="btn btn-success" (click)="finalizarTurno(turno)">
+          Finalizar Turno
+        </button>
+        <button *ngIf="turno.estado === 'pendiente'" class="btn btn-warning" (click)="cancelarTurnoEspecialista(turno)">
+          Cancelar Turno
+        </button>
+        <button *ngIf="turno.estado === 'realizado'" class="btn btn-info" (click)="abrirHistoriaClinica(turno)">
+          Historia Clínica
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN -->
+  <div *ngIf="userType === 'admin'">
+    <div *ngFor="let turno of turnos" class="turno-card pastel-card">
+      <p><b>ID:</b> {{ turno.id }}</p>
+      <p><b>Especialista:</b> {{ turno.especialista }}</p>
+      <p><b>Especialidad:</b> {{ turno.especialidad }}</p>
+      <p><b>Paciente:</b> {{ turno.paciente }}</p>
+      <p><b>Fecha:</b> {{ turno.fecha | date:'short' }}</p>
+      <p><b>Estado:</b> 
+        <span class="estado" [ngClass]="turno.estado">{{ turno.estado }}</span>
+      </p>
+      <div class="card-actions">
+        <button *ngIf="turno.estado === 'pendiente'" class="btn btn-cancel" (click)="cancelarTurnoEspecialista(turno)">
+          Cancelar Turno
+        </button>
+        <button class="btn btn-info" (click)="abrirHistoriaClinica(turno)">
+          Ver Historia Clínica
+        </button>
+        <button class="btn btn-secondary" (click)="abrirHistorialCompleto(turno.paciente)">
+          Historial Completo
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODALES -->
+<!-- MODAL HISTORIA CLÍNICA -->
+<div *ngIf="historiaModalVisible" class="popup-overlay">
+  <div class="popup-contenido">
+    <h3>Historia Clínica</h3>
+    <form [formGroup]="historiaForm" (ngSubmit)="guardarHistoriaClinica()">
+      <div class="form-group">
+        <label>Altura:</label>
+        <input formControlName="altura" placeholder="Altura (cm)">
+      </div>
+      <div class="form-group">
+        <label>Peso:</label>
+        <input formControlName="peso" placeholder="Peso (kg)">
+      </div>
+      <div class="form-group">
+        <label>Temperatura:</label>
+        <input formControlName="temperatura" placeholder="Temperatura (°C)">
+      </div>
+      <div class="form-group">
+        <label>Presión:</label>
+        <input formControlName="presion" placeholder="Presión (mmHg)">
+      </div>
+      <div class="form-group">
+        <label>Dato 1 (Clave):</label>
+        <input formControlName="dato1_clave" placeholder="Clave">
+        <input formControlName="dato1_valor" placeholder="Valor">
+      </div>
+      <div class="form-group">
+        <label>Dato 2 (Clave):</label>
+        <input formControlName="dato2_clave" placeholder="Clave">
+        <input formControlName="dato2_valor" placeholder="Valor">
+      </div>
+      <div class="form-group">
+        <label>Dato 3 (Clave):</label>
+        <input formControlName="dato3_clave" placeholder="Clave">
+        <input formControlName="dato3_valor" placeholder="Valor">
+      </div>
+      <button type="submit" class="submit-btn">Guardar</button>
+    </form>
+    <button (click)="historiaModalVisible = false" class="btn-cerrar">Cerrar</button>
+  </div>
+</div>
+
+<!-- MODAL LISTA PACIENTES -->
+<div *ngIf="listaPacientesVisible" class="popup-overlay">
+  <div class="popup-contenido">
+    <h3>Pacientes Atendidos</h3>
+    <ul>
+      <li *ngFor="let paciente of pacientesAtendidos">{{ paciente }}</li>
+    </ul>
+    <button (click)="listaPacientesVisible = false" class="btn-cerrar">Cerrar</button>
+  </div>
+</div>
+
+<!-- MODAL HISTORIAL COMPLETO -->
+<div *ngIf="historialCompletoVisible" class="popup-overlay">
+  <div class="popup-contenido">
+    <h3>Historial Completo de {{ historialPacienteSeleccionado }}</h3>
+    <div class="historial-scroll">
+      <div *ngFor="let entrada of historialCompleto" class="historial-burbuja">
+        <div class="historial-fecha">{{ entrada.created_at | date:'short' }}</div>
+        <div class="historial-texto">{{ entrada.datos }}</div>
+      </div>
+    </div>
+    <button (click)="historialCompletoVisible = false" class="btn-cerrar">Cerrar</button>
+  </div>
+</div>
+
+<!-- MODAL VER ENCUESTA -->
+<div *ngIf="encuestaVisible" class="popup-overlay">
+  <div class="popup-contenido">
+    <h3>Encuesta del paciente</h3>
+    <pre>{{ encuestaData | json }}</pre>
+    <button (click)="encuestaVisible = false" class="btn-cerrar">Cerrar</button>
+  </div>
+</div>

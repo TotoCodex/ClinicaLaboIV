@@ -1,0 +1,393 @@
+/* ============================
+   GENERAL PASTEL
+============================ */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f5f6ff; /* fondo lavanda ultra suave */
+  color: #4a4a4a;
+}
+
+h2, h3, h4 {
+  color: #6d7ae0; /* lavanda pastel */
+  font-weight: 700;
+}
+
+.divider {
+  border: 0;
+  height: 2px;
+  background: #dcdffa; /* lavanda clara */
+  margin: 20px 0;
+}
+
+/* ============================
+   TOP BAR (botones + logout)
+============================ */
+.top-bar {
+  display: flex;
+  justify-content: center; /* izquierda vs derecha */
+  align-items: center;            /* misma altura */
+  max-width: 850px;
+  width: 90%;
+  margin: 20px auto 10px auto;
+}
+
+/* Contenedor de botones principales */
+.acciones-usuario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ============================
+   BOTONES PASTEL
+============================ */
+.btn {
+  padding: 10px 18px;
+  margin: 6px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.25s ease-in-out;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+}
+
+/* Lavanda pastel (Primary) */
+.btn-primary {
+  background-color: #6d7ae0;
+  color: #fff;
+}
+.btn-primary:hover { background-color: #5c69d1; }
+
+/* Gris lavanda suave */
+.btn-secondary {
+  background-color: #bfc4f5;
+  color: #fff;
+}
+.btn-secondary:hover { background-color: #a7adef; }
+
+/* Turquesa pastel */
+.btn-info {
+  background-color: #a6e3e9;
+  color: #fff;
+}
+.btn-info:hover { background-color: #8bd7de; }
+
+/* Amarillo pastel */
+.btn-warning {
+  background-color: #ffe6a7;
+  color: #7a5f00;
+}
+.btn-warning:hover { background-color: #ffd98a; }
+
+/* Verde pastel */
+.btn-success {
+  background-color: #b8e8c8;
+  color: #2f7644;
+}
+.btn-success:hover { background-color: #a3dfb8; }
+
+/* Rosa pastel (Cancel) */
+.btn-cancel {
+  background-color: #ffb3c6;
+  color: #7a0020;
+}
+.btn-cancel:hover { background-color: #ff9cb5; }
+
+/* ============================
+   BOTÓN LOGOUT
+============================ */
+.btn-logout {
+  background-color: #ffb3c6; /* rosa suave */
+  color: #7a0020;
+  padding: 10px 18px;
+  margin-left: 250px;
+  margin-right: 0%;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+}
+.btn-logout:hover {
+  background-color: #ff9cb5;
+}
+
+/* ============================
+   CONTENEDORES
+============================ */
+.section-container {
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+  margin: 0 auto 30px auto; /* centrado */
+  max-width: 850px;
+  width: 90%;
+}
+
+/* ============================
+   FILTROS
+============================ */
+.filtro-container {
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto 30px auto;
+  max-width: 850px;
+  width: 90%;
+}
+
+.input-filter {
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 10px;
+  border: 1px solid #dcdffa;
+  background: #ffffff;
+}
+
+/* ============================
+   TARJETAS DE TURNOS
+============================ */
+.turnos-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.turno-card {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border: 1px solid #eee;
+  margin: 0 auto 30px auto;
+  max-width: 850px;
+  width: 90%;
+}
+
+/* ============================
+   ESTADOS PASTEL
+============================ */
+.estado {
+  font-weight: bold;
+  padding: 4px 8px;
+  border-radius: 8px;
+  text-transform: capitalize;
+}
+
+.estado.pendiente { background: #ffe6a7; color: #7a5f00; }
+.estado.aceptado  { background: #b8e8c8; color: #2f7644; }
+.estado.realizado { background: #dcdffa; color: #6d7ae0; }
+.estado.cancelado { background: #ffb3c6; color: #7a0020; }
+.estado.rechazado { background: #ffd1a3; color: #8c3b00; }
+
+/* ============================
+   MODALES PASTEL
+============================ */
+.modal {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(109, 122, 224, 0.15);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 18px;
+  width: 480px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  border: 2px solid #dcdffa;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 15px;
+}
+
+/* ============================
+   LOADING
+============================ */
+.loading {
+  padding: 15px;
+  font-style: italic;
+  color: #6d7ae0;
+  text-align: center;
+}
+
+/* ============================
+   POPUP UNIVERSAL PASTEL
+============================ */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(109, 122, 224, 0.2);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  padding: 20px;
+}
+
+.popup-contenido {
+  background: #ffffff;
+  padding: 35px 40px;
+  border-radius: 22px;
+  width: 480px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+  border: 1px solid #dce0ff;
+  animation: fadeZoom 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.popup-contenido h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #6d7ae0;
+  text-align: center;
+}
+
+.popup-contenido .form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.popup-contenido label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #6d7ae0;
+}
+
+.popup-contenido input {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #dcdffa;
+  background: #fafaff;
+  transition: 0.2s;
+}
+
+.popup-contenido input:focus {
+  outline: none;
+  border-color: #a4afff;
+  box-shadow: 0 0 6px rgba(109, 122, 224, 0.28);
+}
+
+.submit-btn {
+  background: #6d7ae0;
+  color: white;
+  padding: 12px;
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 10px;
+  transition: 0.25s;
+}
+
+.submit-btn:hover {
+  background: #5c69d1;
+}
+
+.btn-cerrar {
+  background: #ffb4c8;
+  color: #7a0033;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: 0.25s;
+  margin-top: 10px;
+}
+
+.btn-cerrar:hover {
+  background: #ff9cb5;
+}
+
+/* ============================
+   POPUP HISTORIAL COMPLETO
+============================ */
+.historial-popup {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(109, 122, 224, 0.25);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100000;
+  padding: 20px;
+}
+
+.historial-contenido {
+  background: #ffffff;
+  padding: 30px 40px;
+  border-radius: 24px;
+  width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+  border: 1px solid #dce0ff;
+  animation: fadeZoom 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.historial-contenido h3 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #6d7ae0;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.historial-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding-right: 5px;
+}
+
+.historial-burbuja {
+  background: #f3f4ff;
+  border-left: 5px solid #6d7ae0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+}
+
+.historial-fecha {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6d7ae0;
+  margin-bottom: 4px;
+}
+
+.historial-texto {
+  font-size: 14px;
+  color: #4a4a4a;
+  white-space: pre-wrap;
+}
+
+.historial-contenido .btn-cerrar {
+  margin-top: 20px;
+}

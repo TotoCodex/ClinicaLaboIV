@@ -1,0 +1,70 @@
+/* ===== HOME CON IMAGEN + ESTILO PASTEL ===== */
+
+.home-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Imagen de fondo difuminada */
+.home-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/assets/homepage.png'); /* ruta correcta */
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.85) blur(2px);
+  z-index: -1;
+}
+
+/* Título centrado */
+.home-title {
+  font-size: 48px;
+  font-weight: 700;
+  color: #6d7ae0; /* lavanda pastel */
+  text-shadow: 0 2px 8px rgba(0,0,0,0.10);
+  margin-bottom: 60px;
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* Contenedor de botones */
+.button-group {
+  display: flex;
+  gap: 20px;
+  animation: fadeIn 1s ease-out;
+}
+
+/* Botones pastel */
+.home-btn {
+  background: rgba(255, 255, 255, 0.55);
+  border: 2px solid #dcdffa;
+  color: #6d7ae0;
+  padding: 14px 28px;
+  font-size: 18px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  backdrop-filter: blur(6px);
+  transition: 0.25s ease;
+}
+
+.home-btn:hover {
+  background: rgba(255, 255, 255, 0.75);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+/* Animación */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,119 @@
+<div class="register-container">
+
+  <!-- Selección de usuario al inicio -->
+  <ng-container *ngIf="!showForm">
+    <h2 class="user-selection-text">Selecciona tu tipo de usuario</h2>
+
+    <div class="user-selection">
+      <div class="user-card" (click)="selectUserType('paciente')">
+        <img src="assets/paciente.png" alt="Paciente">
+        <span>Paciente</span>
+      </div>
+      <div class="user-card" (click)="selectUserType('especialista')">
+        <img src="assets/especialista.png" alt="Especialista">
+        <span>Especialista</span>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- Formulario -->
+  <div *ngIf="showForm" class="form-container">
+    <h2>Registro {{ userType | titlecase }}</h2>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label>Nombre:</label>
+        <input type="text" formControlName="nombre" placeholder="Ingrese su nombre">
+      </div>
+
+      <div class="form-group">
+        <label>Apellido:</label>
+        <input type="text" formControlName="apellido" placeholder="Ingrese su apellido">
+      </div>
+
+      <div class="form-group">
+        <label>Edad:</label>
+        <input type="number" formControlName="edad" placeholder="Ingrese su edad" (input)="limitarEdad($event)">
+      </div>
+
+      <div class="form-group">
+        <label>DNI:</label>
+        <input type="number" formControlName="dni" placeholder="Ingrese su DNI" (keypress)="soloNumeros($event)">
+      </div>
+
+      <div class="form-group">
+        <label>Email:</label>
+        <input type="email" formControlName="mail" placeholder="Ingrese su email">
+      </div>
+
+      <div class="form-group">
+        <label>Contraseña:</label>
+        <input type="password" formControlName="password" placeholder="Ingrese su contraseña">
+      </div>
+
+      <!-- Paciente -->
+      <div *ngIf="userType === 'paciente'">
+        <div class="form-group">
+          <label>Obra Social:</label>
+          <select formControlName="obraSocial">
+            <option value="">Seleccione</option>
+            <option *ngFor="let os of obrasSociales" [value]="os">{{ os }}</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Imagen 1:</label>
+          <input type="file" (change)="onFileSelected($event, 'imagen1')">
+        </div>
+
+        <div class="form-group">
+          <label>Imagen 2:</label>
+          <input type="file" (change)="onFileSelected($event, 'imagen2')">
+        </div>
+      </div>
+
+      <!-- Especialista -->
+      <div *ngIf="userType === 'especialista'">
+        <div class="form-group">
+          <label>Especialidad:</label>
+          <select formControlName="especialidadSeleccionada">
+            <option value="">Seleccione</option>
+            <option *ngFor="let esp of especialidades" [value]="esp">{{ esp }}</option>
+          </select>
+          <button type="button" (click)="agregarEspecialidad()">Agregar</button>
+        </div>
+
+        <div class="selected-specialties">
+          <span *ngFor="let esp of especialidadesSeleccionadas; let i = index">
+            {{ esp }} <button type="button" (click)="eliminarEspecialidad(i)">X</button>
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label>Nueva Especialidad:</label>
+          <input type="text" formControlName="nuevaEspecialidad">
+          <button type="button" (click)="addEspecialidad()">Agregar</button>
+        </div>
+
+        <div class="form-group">
+          <label>Imagen:</label>
+          <input type="file" (change)="onFileSelected($event, 'imagen1')">
+        </div>
+      </div>
+
+      <!-- reCAPTCHA -->
+      <div id="recaptcha-container" class="form-group"></div>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Registrando...' : 'Registrar' }}
+      </button>
+
+    </form>
+
+    <div class="back-home">
+      <a (click)="onVolverInicio()">Volver al inicio</a>
+    </div>
+
+  </div>
+</div>
